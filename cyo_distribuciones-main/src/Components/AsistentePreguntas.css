@@ -1,0 +1,355 @@
+.asistente-rapido {
+  --asistente-fondo: #151515;
+  --asistente-panel: #1d1d1d;
+  --asistente-texto: #f7f4eb;
+  --asistente-suave: #aaa69b;
+  --asistente-borde: rgba(212, 175, 55, 0.24);
+  --asistente-acento: #d4af37;
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 1200;
+  color: var(--asistente-texto);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.asistente-rapido__boton {
+  display: inline-flex;
+  min-height: 56px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 19px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  background: linear-gradient(135deg, #e4c45e, #c99f27);
+  color: #17140b;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.34), 0 0 25px rgba(212, 175, 55, 0.2);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 750;
+  transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+}
+
+.asistente-rapido__boton:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.05);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4), 0 0 30px rgba(212, 175, 55, 0.28);
+}
+
+.asistente-rapido__boton svg {
+  width: 23px;
+  height: 23px;
+}
+
+.asistente-rapido__panel {
+  position: absolute;
+  right: 0;
+  bottom: 72px;
+  display: flex;
+  width: min(380px, calc(100vw - 32px));
+  height: min(510px, calc(100vh - 112px));
+  height: min(510px, calc(100dvh - 112px));
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--asistente-borde);
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse at 100% 0, rgba(212, 175, 55, 0.11), transparent 34%),
+    var(--asistente-fondo);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.5);
+  animation: asistente-aparecer 180ms ease-out both;
+}
+
+.asistente-rapido__cabecera {
+  display: flex;
+  min-height: 76px;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--asistente-borde);
+  background: rgba(0, 0, 0, 0.13);
+}
+
+.asistente-rapido__avatar {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  border-radius: 14px;
+  background: rgba(212, 175, 55, 0.12);
+  color: var(--asistente-acento);
+  font-size: 1.35rem;
+}
+
+.asistente-rapido__cabecera h2 {
+  margin: 0;
+  color: var(--asistente-texto);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.asistente-rapido__cabecera p {
+  margin: 4px 0 0;
+  color: var(--asistente-suave);
+  font-size: 0.73rem;
+}
+
+.asistente-rapido__cerrar {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  place-items: center;
+  margin-left: auto;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--asistente-suave);
+  cursor: pointer;
+  font: inherit;
+  font-size: 1.55rem;
+  line-height: 1;
+  transition: border-color 150ms ease, color 150ms ease, background 150ms ease;
+}
+
+.asistente-rapido__cerrar:hover {
+  border-color: var(--asistente-borde);
+  background: rgba(212, 175, 55, 0.08);
+  color: var(--asistente-acento);
+}
+
+.asistente-rapido__mensajes {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+  padding: 18px 15px 12px;
+  overscroll-behavior: contain;
+  scrollbar-color: rgba(212, 175, 55, 0.45) transparent;
+  scrollbar-width: thin;
+}
+
+.asistente-rapido__mensaje {
+  max-width: 90%;
+  padding: 11px 13px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 13px 13px 13px 4px;
+  background: var(--asistente-panel);
+  color: var(--asistente-texto);
+  animation: asistente-mensaje 160ms ease both;
+}
+
+.asistente-rapido__mensaje--usuario {
+  align-self: flex-end;
+  border-color: rgba(212, 175, 55, 0.28);
+  border-radius: 13px 13px 4px 13px;
+  background: rgba(212, 175, 55, 0.12);
+}
+
+.asistente-rapido__mensaje p {
+  margin: 0;
+  color: inherit;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  white-space: pre-line;
+}
+
+.asistente-rapido__enlace {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 9px;
+  color: var(--asistente-acento);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.asistente-rapido__enlace:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.asistente-rapido__sugerencias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding: 0 14px 12px;
+}
+
+.asistente-rapido__sugerencias button {
+  padding: 7px 10px;
+  border: 1px solid var(--asistente-borde);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--asistente-texto);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.72rem;
+  line-height: 1.35;
+  transition: border-color 150ms ease, background 150ms ease;
+}
+
+.asistente-rapido__sugerencias button:hover {
+  border-color: var(--asistente-acento);
+  background: rgba(212, 175, 55, 0.09);
+}
+
+.asistente-rapido__formulario {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 12px;
+  padding: 7px;
+  border: 1px solid var(--asistente-borde);
+  border-radius: 12px;
+  background: var(--asistente-panel);
+}
+
+.asistente-rapido__formulario:focus-within {
+  border-color: var(--asistente-acento);
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+}
+
+.asistente-rapido__formulario input {
+  width: 100%;
+  min-width: 0;
+  min-height: 34px;
+  padding: 5px 7px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--asistente-texto);
+  font: inherit;
+  font-size: 0.82rem;
+}
+
+.asistente-rapido__formulario input::placeholder {
+  color: var(--asistente-suave);
+  opacity: 0.8;
+}
+
+.asistente-rapido__formulario button {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 0;
+  border-radius: 9px;
+  background: var(--asistente-acento);
+  color: #15130c;
+  cursor: pointer;
+  font: inherit;
+  font-size: 1.2rem;
+  font-weight: 800;
+  transition: filter 150ms ease, opacity 150ms ease;
+}
+
+.asistente-rapido__formulario button:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.asistente-rapido__formulario button:disabled {
+  cursor: not-allowed;
+  opacity: 0.42;
+}
+
+.asistente-rapido__nota {
+  margin: 8px 12px 11px;
+  color: var(--asistente-suave);
+  font-size: 0.64rem;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.asistente-rapido :is(button, a, input):focus-visible {
+  outline: 2px solid var(--asistente-acento);
+  outline-offset: 3px;
+}
+
+body.tema-claro .asistente-rapido {
+  --asistente-fondo: #fffefa;
+  --asistente-panel: #f3f0e7;
+  --asistente-texto: #242117;
+  --asistente-suave: #696558;
+  --asistente-borde: rgba(100, 79, 18, 0.22);
+  --asistente-acento: #8a6900;
+}
+
+body.tema-claro .asistente-rapido__boton {
+  border-color: rgba(100, 79, 18, 0.28);
+  background: linear-gradient(135deg, #e2c257, #d4af37);
+}
+
+body.tema-claro .asistente-rapido__panel {
+  background:
+    radial-gradient(ellipse at 100% 0, rgba(212, 175, 55, 0.12), transparent 34%),
+    var(--asistente-fondo);
+  box-shadow: 0 24px 70px rgba(40, 35, 20, 0.22);
+}
+
+body.tema-claro .asistente-rapido__mensaje--usuario {
+  background: rgba(212, 175, 55, 0.16);
+}
+
+@keyframes asistente-aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes asistente-mensaje {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 520px) {
+  .asistente-rapido {
+    right: 14px;
+    bottom: 14px;
+  }
+
+  .asistente-rapido__boton {
+    min-height: 52px;
+    padding: 0 15px;
+    font-size: 0.82rem;
+  }
+
+  .asistente-rapido__panel {
+    position: fixed;
+    right: 14px;
+    bottom: 78px;
+    left: 14px;
+    width: auto;
+    height: min(500px, calc(100vh - 94px));
+    height: min(500px, calc(100dvh - 94px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .asistente-rapido *,
+  .asistente-rapido *::before,
+  .asistente-rapido *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
